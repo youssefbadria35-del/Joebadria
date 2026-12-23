@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HELM MD — اربط رقمك بواتساب بكود</title>
+  <meta name="description" content="اربط رقمك ببوت HELM MD بكود بدون QR. أنشئ حسابك، اربط رقمك، واشترك في دقيقة." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f2ede3" />
+  <script>(function(){try{var t=localStorage.getItem('helm-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <meta property="og:title" content="HELM MD — بوت واتساب" />
+  <meta property="og:description" content="أنشئ حسابك واربط رقمك بكود في دقيقة." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/landing.css" />
+  <link rel="stylesheet" href="/theme.css" />
+</head>
+<body class="landing">
+
+  <header class="top">
+    <a href="/" class="logo">HELM<span>/</span>MD</a>
+    <div class="top-actions">
+      <a href="/panel" class="link">دخول</a>
+      <a href="/panel#register" class="btn btn-sm">إنشاء حساب</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="تفعيل الوضع الليلي">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>اربط رقمك بواتساب<br />في أقل من دقيقة.</h1>
+      <p class="sub">بوت HELM MD: أوامر، توليد صور وأغاني، تحميل من المنصات، وإدارة مجموعات — كله من رقمك.</p>
+
+      <div class="card">
+        <label for="number">رقم الهاتف</label>
+        <div class="input">
+          <span>+</span>
+          <input id="number" type="tel" inputmode="numeric" autocomplete="tel" placeholder="201050977255" dir="ltr" />
+        </div>
+        <p class="hint">بكود الدولة، بدون صفر أو +</p>
+
+        <button id="generate" class="btn btn-block" type="button">
+          <span class="btn-label">توليد كود الربط</span>
+          <span class="btn-spinner"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-dasharray="31.4 31.4"/></svg></span>
+        </button>
+
+        <p class="alt">محتاج حساب؟ <a href="/panel#register">أنشئ حساب مجاني</a> عشان تربط وتشترك.</p>
+
+        <div id="status" class="status" hidden></div>
+
+        <div id="result" class="result" hidden>
+          <div class="result-head">كود الربط</div>
+          <button id="code" class="code" type="button" title="اضغط للنسخ"><span id="code-text"></span></button>
+          <ol class="steps-mini">
+            <li>افتح واتساب ← الأجهزة المرتبطة</li>
+            <li>ربط جهاز ← الربط برقم الهاتف</li>
+            <li>اكتب الكود اللي فوق</li>
+          </ol>
+          <p class="hint">الكود صالح لدقيقتين. لو انتهى، اطلب كود جديد.</p>
+        </div>
+      </div>
+
+      <ul class="trust">
+        <li>بدون QR</li>
+        <li>تفعيل تلقائي بعد الدفع</li>
+        <li>دعم فني</li>
+      </ul>
+    </section>
+
+    <section class="steps-sec">
+      <h2>إزاي تبدأ؟</h2>
+      <div class="three">
+        <div><b>1</b><span>أنشئ حساب</span><p>إيميل وباسورد — 10 ثواني.</p></div>
+        <div><b>2</b><span>اربط رقمك</span><p>كود من الصفحة الرئيسية.</p></div>
+        <div><b>3</b><span>اشترك</span><p>محفظة موبايل وتفعيل فوري.</p></div>
+      </div>
+      <a href="/panel#register" class="btn btn-block btn-mobile">إنشاء حساب جديد</a>
+    </section>
+
+    <section class="features">
+      <h2>إيه اللي هتستخدمه؟</h2>
+      <ul>
+        <li><b>أوامر ذكية</b><span>عربي وإنجليزي، رد فوري.</span></li>
+        <li><b>صور وأغاني وفيديو</b><span>توليد بالذكاء الاصطناعي.</span></li>
+        <li><b>تحميل من المنصات</b><span>يوتيوب، تيك توك، إنستغرام.</span></li>
+        <li><b>ستيكرات</b><span>من صورة أو فيديو.</span></li>
+        <li><b>إدارة مجموعات</b><span>ترحيب، حماية، قوانين.</span></li>
+        <li><b>استقرار</b><span>تشغيل 24/7 ومكافحة حظر.</span></li>
+      </ul>
+    </section>
+
+    <section class="pricing-sec">
+      <h2>الأسعار</h2>
+      <div class="pricing" id="pricing-grid">
+        <div class="price-card skeleton-card"></div>
+        <div class="price-card skeleton-card"></div>
+      </div>
+      <p class="center-note">الأسعار النهائية في اللوحة.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>HELM/MD © 2026</span>
+    <a href="/panel">لوحة التحكم</a>
+  </footer>
+
+  <script src="/app.js"></script>
+  <script src="/theme.js"></script>
+</body>
+</html>

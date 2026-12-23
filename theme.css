@@ -1,0 +1,274 @@
+/* ─── HELM theme layer: نهاري (ورق) / ليلي (ليل) ─────────────────────
+   يُحمّل آخر ملف، ويستخدم data-theme على <html>. */
+
+:root{
+  --canvas:#f2ede3; --surface:#fbf8f0; --card:#fbf8f0; --inset:#fffdf7;
+  --border:#d6ccba; --text:#17140f; --text-2:#544d41; --text-3:#6f675a; --text-4:#8a8174;
+  --accent:#cf3f24; --accent-rgb:207,63,36; --accent-2:#a8321c; --accent-h:#a8321c;
+  --ok:#1f7a4d; --ink:#17140f;
+  --sans:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --serif:'Noto Naskh Arabic',serif;
+}
+html[data-theme="dark"]{
+  --canvas:#07080b; --surface:#0d1015; --card:#0d1015; --inset:#080a0e;
+  --border:#20252e; --text:#eef1f5; --text-2:#98a1ad; --text-3:#6b7686; --text-4:#414b59;
+  --accent:#3b82f6; --accent-rgb:59,130,246; --accent-2:#8ab4ff; --accent-h:#1e40af;
+  --ok:#34d399; --ink:#eef1f5;
+  --sans:'Noto Kufi Arabic',system-ui,sans-serif;
+  --serif:'Noto Kufi Arabic',sans-serif;
+}
+
+/* ── خلفية الصفحة ── */
+html[data-theme="light"] body{
+  background-color:var(--canvas);
+  background-image:radial-gradient(rgba(23,20,15,.06) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(58% 46% at 88% -4%,#0f2340 0%,transparent 62%),
+    radial-gradient(46% 40% at 6% 24%,#082b31 0%,transparent 58%),
+    var(--canvas);
+  background-attachment:fixed;
+}
+body{font-family:var(--sans)}
+
+/* ── عناوين النهار: نسخ ── */
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] .hero h1,
+html[data-theme="light"] .sec-head h2,
+html[data-theme="light"] .auth-title,
+html[data-theme="light"] .page-title,
+html[data-theme="light"] .dash-name,
+html[data-theme="light"] .price-card .p-name{
+  font-family:var(--serif);font-weight:700;letter-spacing:0;line-height:1.4;
+}
+html[data-theme="light"] .hero h1{font-size:clamp(2rem,5.6vw,4rem);line-height:1.42}
+html[data-theme="light"] .intro h1{line-height:1.45}
+html[data-theme="light"] .page-title{line-height:1.3}
+html[data-theme="light"] h2{letter-spacing:0}
+
+/* ── هوية الورق: حدود حبر وظلال صريحة ── */
+html[data-theme="light"] .card,
+html[data-theme="light"] .auth-card,
+html[data-theme="light"] .tile,
+html[data-theme="light"] .price-card,
+html[data-theme="light"] .three>div,
+html[data-theme="light"] .pair-card,
+html[data-theme="light"] .result-wrap,
+html[data-theme="light"] .checkout,
+html[data-theme="light"] .cta-band,
+html[data-theme="light"] .boot-inner,
+html[data-theme="light"] .dash-head{
+  background:var(--card)!important;
+  border:1.5px solid var(--ink);
+  border-radius:0;
+  box-shadow:8px 8px 0 rgba(23,20,15,.9);
+}
+html[data-theme="light"] .price-card.featured{box-shadow:8px 8px 0 var(--accent)}
+html[data-theme="light"] .tile:hover,
+html[data-theme="light"] .price-card:hover,
+html[data-theme="light"] .three>div:hover,
+html[data-theme="light"] .auth-card:hover{
+  transform:none;border-color:var(--ink)!important;
+  box-shadow:8px 8px 0 rgba(23,20,15,.9);
+}
+html[data-theme="light"] .card:focus-within{border-color:var(--ink)}
+@media(max-width:700px){
+  html[data-theme="light"] .card,
+  html[data-theme="light"] .auth-card,
+  html[data-theme="light"] .tile,
+  html[data-theme="light"] .price-card,
+  html[data-theme="light"] .three>div,
+  html[data-theme="light"] .pair-card,
+  html[data-theme="light"] .result-wrap,
+  html[data-theme="light"] .checkout,
+  html[data-theme="light"] .cta-band,
+  html[data-theme="light"] .boot-inner,
+  html[data-theme="light"] .dash-head{box-shadow:5px 5px 0 rgba(23,20,15,.9)}
+}
+
+/* عناصر داخلية مسطّحة */
+html[data-theme="light"] .kv,
+html[data-theme="light"] .plan,
+html[data-theme="light"] .stat,
+html[data-theme="light"] .ses-row,
+html[data-theme="light"] .tg-row,
+html[data-theme="light"] .hist-row,
+html[data-theme="light"] .co-copy,
+html[data-theme="light"] .pay-steps,
+html[data-theme="light"] .pay-otp,
+html[data-theme="light"] .pay-pending,
+html[data-theme="light"] .pay-instr,
+html[data-theme="light"] .codes-list code,
+html[data-theme="light"] .tg-skeleton,
+html[data-theme="light"] .status,
+html[data-theme="light"] .code-display,
+html[data-theme="light"] .code,
+html[data-theme="light"] .gate-eyebrow,
+html[data-theme="light"] .gate-points span,
+html[data-theme="light"] .auth-tabs,
+html[data-theme="light"] .auth-icon,
+html[data-theme="light"] .boot-inner{
+  background:var(--inset);border-radius:0;border-color:var(--border);
+}
+html[data-theme="light"] .kv,html[data-theme="light"] .plan,html[data-theme="light"] .stat,
+html[data-theme="light"] .ses-row,html[data-theme="light"] .tg-row,html[data-theme="light"] .hist-row,
+html[data-theme="light"] .co-copy,html[data-theme="light"] .pay-steps,html[data-theme="light"] .pay-otp,
+html[data-theme="light"] .pay-pending,html[data-theme="light"] .pay-instr,
+html[data-theme="light"] .codes-list code,html[data-theme="light"] .tg-skeleton,
+html[data-theme="light"] .status,html[data-theme="light"] .code-display,html[data-theme="light"] .code,
+html[data-theme="light"] .gate-eyebrow,html[data-theme="light"] .gate-points span,
+html[data-theme="light"] .auth-tabs,html[data-theme="light"] .auth-icon{
+  border-style:solid;border-width:1px;
+}
+html[data-theme="light"] .kv:hover,html[data-theme="light"] .plan:hover,
+html[data-theme="light"] .stat:hover,html[data-theme="light"] .ses-row:hover,
+html[data-theme="light"] .tg-row:hover,html[data-theme="light"] .co-copy:hover{
+  border-color:var(--ink);background:var(--inset);transform:none;
+}
+html[data-theme="light"] .plan.is-current{border-color:var(--accent);background:rgba(var(--accent-rgb),.06)}
+html[data-theme="light"] .stat span::before{background:var(--accent)}
+html[data-theme="light"] .skeleton-card{
+  background-image:linear-gradient(100deg,transparent 30%,rgba(23,20,15,.06) 50%,transparent 70%);
+  opacity:.6;border-radius:0;
+}
+
+/* الحقول: حبر على ورق */
+html[data-theme="light"] .pair-input-wrap input,
+html[data-theme="light"] .claim-row input,
+html[data-theme="light"] .input{
+  background:var(--inset);border:1.5px solid var(--ink);border-radius:0;color:var(--text);
+}
+html[data-theme="light"] .input span{color:var(--text-3)}
+html[data-theme="light"] .input input{background:transparent}
+html[data-theme="light"] .input:focus-within,
+html[data-theme="light"] .pair-input-wrap input:focus,
+html[data-theme="light"] .claim-row input:focus{border-color:var(--accent)}
+html[data-theme="light"] .input input::placeholder,
+html[data-theme="light"] .pair-input-wrap input::placeholder{color:var(--text-4)}
+
+/* الأزرار */
+html[data-theme="light"] .btn,
+html[data-theme="light"] body.landing .btn,
+html[data-theme="light"] .tg-btn{
+  background:var(--ink)!important;background-image:none!important;
+  border:1.5px solid var(--ink)!important;border-radius:0!important;
+  color:var(--canvas)!important;box-shadow:none!important;
+}
+html[data-theme="light"] .btn:hover,
+html[data-theme="light"] body.landing .btn:hover,
+html[data-theme="light"] .tg-btn:hover{
+  background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;
+  transform:none!important;
+}
+html[data-theme="light"] .btn::before,
+html[data-theme="light"] body.landing .btn::after{display:none}
+html[data-theme="light"] .btn-ghost{
+  background:transparent!important;border:1.5px solid var(--ink)!important;color:var(--ink)!important;
+}
+html[data-theme="light"] .btn-ghost:hover{background:var(--ink)!important;color:var(--canvas)!important}
+html[data-theme="light"] body.landing .price-card .btn-ghost{background:transparent!important;color:var(--ink)!important}
+html[data-theme="light"] body.landing .price-card .btn-ghost:hover{background:var(--ink)!important;color:var(--canvas)!important}
+html[data-theme="light"] body.landing .price-card .btn-ghost:hover{background:var(--ink)!important;color:var(--canvas)!important}
+
+/* النافبار والسايدبار */
+html[data-theme="light"] nav{background:rgba(242,237,227,.95);border-bottom:1.5px solid var(--ink)}
+html[data-theme="light"] body.landing .top{
+  border-bottom:1.5px solid var(--ink);
+  background:var(--canvas);
+}
+html[data-theme="dark"] body.landing .top{
+  border-bottom:1px solid var(--line);
+  background:rgba(7,8,11,.86);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+html[data-theme="dark"] nav{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-theme="light"] .rail{
+  background:var(--surface);border:1.5px solid var(--ink);border-radius:0;
+  box-shadow:5px 5px 0 rgba(23,20,15,.9);
+}
+html[data-theme="light"] .rail-item{border-radius:0;color:var(--text-2)}
+html[data-theme="light"] .rail-item:hover,html[data-theme="light"] .rail-item.active{
+  background:var(--canvas);border-color:var(--ink);color:var(--text);
+}
+html[data-theme="light"] .rail-dash{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="light"] .rail .rail-dash:hover,html[data-theme="light"] .rail .rail-dash.active{
+  background:var(--accent-h);border-color:var(--accent-h);color:#fff;
+}
+html[data-theme="light"] .rail-item:hover svg,html[data-theme="light"] .rail-item.active svg{color:var(--accent)}
+html[data-theme="light"] .rail .rail-dash svg{color:#fff}
+html[data-theme="dark"] .rail .rail-dash:hover,
+html[data-theme="dark"] .rail .rail-dash.active{
+  background:#2f6fce;border-color:#2f6fce;color:#fff;
+}
+
+/* بوابة الدخول */
+html[data-theme="light"] .auth-card{background:var(--card)!important}
+html[data-theme="light"] .auth-glow{background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+html[data-theme="light"] .auth-tab.on{background:rgba(var(--accent-rgb),.1);box-shadow:inset 0 0 0 1px var(--accent)}
+html[data-theme="light"] .auth-icon{border-color:var(--ink);color:var(--accent)}
+html[data-theme="light"] .codes-box{border:1.5px solid var(--accent);background:rgba(var(--accent-rgb),.06)}
+html[data-theme="light"] .auth-card .pair-input-wrap input{border-width:1.5px}
+
+/* حالات */
+html[data-theme="light"] .status.error{color:#a3251a;border-color:rgba(163,37,26,.4);background:rgba(163,37,26,.05)}
+html[data-theme="light"] .status.ok{color:var(--ok);border-color:rgba(31,122,77,.4);background:rgba(31,122,77,.05)}
+html[data-theme="light"] body.landing .status.err{color:#a3251a;border-color:rgba(163,37,26,.4);background:rgba(163,37,26,.05)}
+html[data-theme="light"] .badge.on{color:var(--ok);border-color:rgba(31,122,77,.4)}
+html[data-theme="light"] .badge.off{color:#a3251a;border-color:rgba(163,37,26,.4)}
+html[data-theme="light"] .hist-amt{color:var(--ok)}
+html[data-theme="light"] .codes-warn{color:#9a5b00}
+
+/* لاندينج: بطاقات ورقية */
+html[data-theme="light"] body.landing{
+  --bg:#f2ede3;--surface:#fbf8f0;--line:#d6ccba;--text:#17140f;--muted:#5d564a;
+  --accent:#cf3f24;--accent-h:#a8321c;--radius:0;--ok:#1f7a4d;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(23,20,15,.06) 1px,transparent 1px);
+  background-size:22px 22px;font-family:var(--sans);
+}
+html[data-theme="dark"] body.landing{
+  --bg:#07080b;--surface:#0d1015;--line:#20252e;--text:#eef1f5;--muted:#98a1ad;
+  --accent:#1d4ed8;--accent-h:#1e40af;--radius:10px;--ok:#34d399;
+  background:
+    radial-gradient(58% 46% at 88% -4%,#0f2340 0%,transparent 62%),
+    radial-gradient(46% 40% at 6% 24%,#082b31 0%,transparent 58%),
+    var(--bg);
+  background-attachment:fixed;
+}
+html[data-theme="light"] body.landing .input{background:var(--surface);border:1.5px solid var(--ink)}
+html[data-theme="light"] body.landing .code{background:var(--surface);border:1.5px dashed var(--ink);color:var(--accent)}
+html[data-theme="light"] body.landing .three b{background:rgba(var(--accent-rgb),.1);color:var(--accent)}
+html[data-theme="light"] body.landing .logo span{color:var(--accent)}
+html[data-theme="light"] body.landing .alt a{color:var(--accent);text-decoration-color:var(--accent)}
+html[data-theme="light"] body.landing .price-card .p-badge{background:var(--accent);color:#fff;border-radius:0}
+html[data-theme="light"] body.landing .price-card .p-price{font-family:var(--mono)}
+html[data-theme="light"] body.landing .trust li::before,html[data-theme="light"] body.landing .price-card li::before{color:var(--ok)}
+
+html[data-theme="dark"] body.landing .price-card.featured{box-shadow:0 18px 40px -30px rgba(0,0,0,.85)}
+
+/* سكرول + تركيز */
+html[data-theme="light"] *{scrollbar-color:#c8bda9 transparent}
+html[data-theme="light"] *::-webkit-scrollbar-thumb{background:#c8bda9;border-color:var(--canvas)}
+html[data-theme="light"] :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ── زرار تبديل الوضع ── */
+.theme-toggle{
+  display:inline-grid;place-items:center;width:44px;height:44px;flex:0 0 44px;
+  border:1px solid var(--border);background:transparent;color:var(--text-2);
+  cursor:pointer;transition:color .2s,border-color .2s,background .2s;
+}
+html[data-theme="dark"] .theme-toggle{border-radius:8px}
+html[data-theme="dark"] .theme-toggle:hover{background:rgba(255,255,255,.04)}
+.theme-toggle:hover{color:var(--text);border-color:var(--accent)}
+.theme-toggle svg{width:18px;height:18px;display:block}
+.theme-toggle .ico-moon{display:none}
+html[data-theme="dark"] .theme-toggle .ico-sun{display:none}
+html[data-theme="dark"] .theme-toggle .ico-moon{display:block}
+html[data-theme="light"] .theme-toggle{
+  border:1.5px solid var(--border);border-radius:0;background:transparent;color:var(--text-2);
+}
+html[data-theme="light"] .theme-toggle:hover{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+body.landing .top-actions .theme-toggle{margin-inline-start:2px}

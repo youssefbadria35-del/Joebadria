@@ -1,0 +1,204 @@
+/* HELM MD — simple mobile-first landing. Scoped to body.landing. */
+body.landing{
+  --bg:#0b0d10; --surface:#111418; --line:#252a32; --text:#f2f4f6; --muted:#a6afba;
+  --accent:#1d4ed8; --accent-h:#1e40af; --radius:10px;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Noto Kufi Arabic",system-ui,sans-serif;font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+body.landing *{box-sizing:border-box}
+body.landing a{color:inherit;text-decoration:none}
+body.landing ::selection{background:var(--accent);color:#fff}
+
+/* header */
+body.landing .top{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  max-width:none;min-height:64px;
+  padding:10px max(20px, calc(50% - 540px));
+  background:var(--bg);
+}
+body.landing .logo{font-family:"IBM Plex Mono",monospace;font-size:15px;letter-spacing:.12em;font-weight:500}
+body.landing .logo span{color:var(--accent-2);padding:0 3px;font-weight:300}
+body.landing .top-actions{display:flex;align-items:center;gap:8px}
+body.landing .link{font-size:14px;font-weight:500;color:var(--muted);padding:11px 10px;line-height:1}
+body.landing .link:hover{color:var(--text)}
+
+/* buttons */
+body.landing .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 18px;border-radius:var(--radius);
+  background:var(--accent);color:#fff;border:0;font-family:inherit;font-size:15px;font-weight:600;
+  cursor:pointer;transition:background .18s;white-space:nowrap;
+}
+body.landing .btn:hover{background:var(--accent-h)}
+body.landing .btn:active{transform:translateY(1px)}
+body.landing .btn[disabled]{opacity:.6;cursor:progress}
+body.landing .btn-sm{min-height:44px;padding:0 18px;font-size:14px}
+body.landing .btn-block{width:100%}
+body.landing .btn-mobile{display:none;margin-top:18px}
+body.landing .btn-spinner{display:none;animation:spin 1s linear infinite}
+body.landing .is-loading .btn-spinner{display:inline-flex}
+body.landing .is-loading .btn-label{opacity:.75}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* intro */
+body.landing .intro{max-width:1080px;margin:0 auto;padding:24px 20px 8px}
+body.landing .intro h1{
+  margin:0 0 12px;font-size:clamp(28px,7.2vw,46px);line-height:1.25;font-weight:700;letter-spacing:-.01em;
+}
+body.landing .sub{margin:0 0 22px;color:var(--muted);font-size:15px;line-height:1.9;max-width:52ch}
+
+/* pair card */
+body.landing .card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:20px;max-width:460px;
+}
+body.landing .card label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+body.landing .input{
+  display:flex;align-items:center;gap:10px;background:var(--canvas);border:1px solid var(--line);
+  border-radius:var(--radius);padding:0 14px;transition:border-color .18s;
+}
+body.landing .input:focus-within{border-color:var(--accent)}
+body.landing .input span{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:16px}
+body.landing .input input{
+  flex:1;background:transparent;border:0;outline:0;color:var(--text);
+  font-family:"IBM Plex Mono",monospace;font-size:16px;padding:13px 0;letter-spacing:.02em;
+}
+body.landing .input input::placeholder{color:var(--muted)}
+body.landing .hint{font-size:13px;color:var(--muted);margin:8px 0 16px}
+body.landing .card .btn-block{margin-bottom:12px}
+body.landing .alt{font-size:13px;color:var(--muted);margin:0;text-align:center}
+body.landing .alt a{color:var(--accent-2);text-decoration:underline;text-underline-offset:3px}
+
+/* status + result */
+body.landing .status{
+  margin-top:14px;font-size:14px;line-height:1.7;color:var(--muted);
+  border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;background:var(--canvas);
+}
+body.landing .status.err{color:#ffb4b4;border-color:#5a2c2c}
+body.landing .result{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+body.landing .result-head{font-size:13px;color:var(--muted);margin-bottom:8px}
+body.landing .code{
+  width:100%;display:block;text-align:center;background:var(--canvas);border:1px dashed var(--line);
+  color:var(--accent-2);font-family:"IBM Plex Mono",monospace;font-size:24px;letter-spacing:.3em;
+  padding:16px 8px;border-radius:var(--radius);cursor:copy;
+}
+body.landing .code:hover{border-color:var(--accent)}
+body.landing .steps-mini{margin:14px 0 8px;padding-inline-start:18px;color:var(--muted);font-size:14px;line-height:1.9}
+
+/* trust */
+body.landing .trust{
+  list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:20px 0 0;
+  color:var(--muted);font-size:13px;
+}
+body.landing .trust li::before{content:"✓";color:var(--ok);margin-inline-end:6px;font-weight:700}
+
+/* sections */
+body.landing .steps-sec,body.landing .features,body.landing .pricing-sec{
+  max-width:1080px;margin:0 auto;padding:36px 20px;
+  border-top:1px solid var(--line);
+}
+/* styles.css يعرّف .features كـgrid للوحة — نرجّعه بلوك هنا */
+body.landing .features{display:block;background:transparent;border-inline:0;border-bottom:0}
+body.landing h2{margin:0 0 18px;font-size:20px;font-weight:700}
+body.landing .three{display:grid;gap:14px}
+body.landing .three>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+body.landing .three b{
+  display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:rgba(29,78,216,.18);color:var(--accent-2);font-size:13px;font-family:"IBM Plex Mono",monospace;
+}
+body.landing .three span{display:block;margin:10px 0 4px;font-size:15px;font-weight:600}
+body.landing .three p{margin:0;font-size:13px;color:var(--muted)}
+
+/* features list */
+body.landing .features ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+body.landing .features li{
+  display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line);
+}
+body.landing .features li:last-child{border-bottom:0}
+body.landing .features b{font-size:15px}
+body.landing .features span{font-size:13px;color:var(--muted)}
+
+/* pricing (app.js injects cards) */
+body.landing .pricing{display:grid;gap:14px;max-width:none}
+body.landing .price-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;display:flex;flex-direction:column;gap:8px;position:relative;
+}
+body.landing .price-card.featured{border-color:var(--accent);padding-top:44px;box-shadow:0 18px 40px -30px rgba(0,0,0,.85)}
+body.landing .price-card .p-badge{
+  position:absolute;top:12px;inset-inline-start:16px;left:auto;transform:none;
+  background:var(--accent);color:#fff;letter-spacing:0;text-transform:none;
+  font-size:12px;padding:3px 8px;border-radius:999px;
+}
+body.landing .price-card .p-name{font-size:14px;color:var(--muted)}
+body.landing .price-card .p-price{font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:500}
+body.landing .price-card .p-price small{font-size:12px;color:var(--muted)}
+body.landing .price-card ul{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px}
+body.landing .price-card li{font-size:13px;color:var(--muted)}
+body.landing .price-card li::before{content:"✓";color:var(--ok);margin-inline-end:6px}
+body.landing .price-card .btn{margin-top:auto;width:100%}
+body.landing .price-card .btn-ghost{background:transparent;border:1px solid var(--line)}
+body.landing .price-card .btn-ghost:hover{border-color:var(--accent)}
+body.landing .skeleton-card{min-height:180px;opacity:.5}
+body.landing .center-note{text-align:center;color:var(--muted);font-size:13px;margin:14px 0 0}
+
+/* footer */
+body.landing .foot{
+  max-width:1080px;margin:0 auto;padding:22px 20px 36px;display:flex;justify-content:space-between;
+  gap:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;
+}
+
+/* ─── polish (Uiverse-style, CSS only — no React needed) ─────────────── */
+body.landing .btn{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8 55%,#1e40af);
+  box-shadow:0 8px 18px -12px rgba(0,0,0,.85);
+}
+body.landing .btn::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.28) 50%,transparent 75%);
+  transform:translateX(-130%);transition:transform .65s ease;
+}
+body.landing .btn:hover::after{transform:translateX(130%)}
+body.landing .btn-ghost{box-shadow:none}
+body.landing .btn-ghost::after{display:none}
+body.landing .input:focus-within{border-color:var(--accent)}
+body.landing .card:focus-within{border-color:var(--accent)}
+body.landing .three>div,body.landing .price-card{
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+body.landing .three>div:hover,body.landing .price-card:hover{
+  transform:translateY(-3px);border-color:var(--accent);
+  box-shadow:0 16px 34px -22px rgba(0,0,0,.85);
+}
+
+/* desktop */
+@media (min-width:880px){
+  body.landing .top{padding:10px max(32px, calc(50% - 540px))}
+  body.landing .intro{
+    display:grid;grid-template-columns:1.1fr .9fr;column-gap:56px;align-items:start;
+    padding:44px 32px 24px;
+  }
+  body.landing .intro>h1,body.landing .intro>.sub{grid-column:1}
+  body.landing .intro>.card{grid-column:2;grid-row:1 / span 3;max-width:none;margin-top:0}
+  body.landing .intro>.trust{grid-column:1}
+  body.landing .steps-sec,body.landing .features,body.landing .pricing-sec{padding:48px 32px}
+  body.landing .three{grid-template-columns:repeat(3,1fr)}
+  body.landing .features ul{grid-template-columns:1fr 1fr;column-gap:40px}
+  body.landing .pricing{grid-template-columns:1fr 1fr}
+}
+@media (max-width:879px){
+  body.landing .card{max-width:none}
+  body.landing .btn-mobile{display:flex}
+}
+@media (max-width:359px){
+  body.landing .top{padding-inline:16px;gap:10px}
+  body.landing .top-actions{gap:6px}
+  body.landing .top-actions .link{display:none}
+  body.landing .btn-sm{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  body.landing *{animation:none!important;transition:none!important}
+}
